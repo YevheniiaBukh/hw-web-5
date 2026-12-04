@@ -5,6 +5,8 @@ name = "pypi"
 
 [packages]
 aiohttp = "*"
+aiofile = "*"
+aiopath = "*"
 
 [dev-packages]
 
