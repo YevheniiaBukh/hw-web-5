@@ -15,12 +15,17 @@ LOG_FILE = LOG_DIR / "exchange_rates.log"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s",)
 
+
+
 async def write_log(message: str) -> None:
     await LOG_DIR.mkdir(parents=True, exist_ok=True)
     
     async with async_open(LOG_FILE, "a") as log_file:
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         await log_file.write(f"{timestamp} - {message}\n")
+        
+        
+        
 
 class PrivatBankAPIClient:
     def __init__(self, session: aiohttp.ClientSession, base_url: str = API_URL,) -> None:
@@ -46,10 +51,12 @@ class PrivatBankAPIClient:
         except (ValueError, aiohttp.ContentTypeError) as exe:
             raise APIRequestError(f"Invalid API response for date {target_date}: {exe}") from exe
         
+ 
         
 class APIRequestError(Exception):
     ...
     
+
     
 
 class ExchangeRateService:
@@ -112,12 +119,16 @@ class ExchangeRateService:
             if rates is not None
         ]
     
+    
     async def _get_rates_for_safely(self, target_date: date, currencies: set[str] | None = None) -> dict[str, dict[str, float]] | None:
         try:
             return await self.get_rates_for_date(target_date, currencies)
         except APIRequestError as exc:
             await write_log(f"Error occurred while fetching exchange rates for {target_date}: {exc}")
             return None
+
+
+
     
 class CurrensyRatesApplication:
     def __init__(self) -> None:
