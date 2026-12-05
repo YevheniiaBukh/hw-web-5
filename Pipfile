@@ -7,6 +7,7 @@ name = "pypi"
 aiohttp = "*"
 aiofile = "*"
 aiopath = "*"
+websockets = "*"
 
 [dev-packages]
 
